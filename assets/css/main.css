@@ -1,0 +1,355 @@
+/* ============================================================
+   NameIsNovel — main.css (Complete Master System)
+   ทุกหน้าใช้ไฟล์นี้ร่วมกัน อย่าลบ class ใดออก
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap');
+
+/* ── 1. Design Tokens ─────────────────────────── */
+:root {
+  --clr-bg:        #fcfbf8;
+  --clr-bg-alt:    #f2efeb;
+  --clr-surface:   #ffffff;
+  --clr-surface2:  #f0ede8;
+  --clr-border:    #e2ddd6;
+  --clr-text:      #1a1714;
+  --clr-muted:     #6b6560;
+  --clr-accent:    #c9973a;
+  --clr-accent2:   #8b5e3c;
+  --clr-gold:      #d4a843;
+  --clr-jade:      #4a7c6a;
+  --clr-danger:    #e53935;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:  0 6px 20px rgba(0,0,0,.1);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.15);
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 24px;
+  --transition: all 0.25s ease;
+}
+[data-theme="dark"] {
+  --clr-bg:       #0d0c0a;
+  --clr-bg-alt:   #1a1815;
+  --clr-surface:  #1a1815;
+  --clr-surface2: #24211c;
+  --clr-border:   #2d2924;
+  --clr-text:     #f0ece6;
+  --clr-muted:    #8a8078;
+}
+
+/* ── 2. Reset & Base ──────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+a { color: var(--clr-accent); text-decoration: none; transition: var(--transition); }
+a:hover { color: var(--clr-accent2); }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: 'Noto Serif Thai', serif; line-height: 1.3; color: var(--clr-text); }
+
+/* ── 3. Layout ────────────────────────────────── */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+.container--narrow { max-width: 850px; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+.section { padding: 4rem 0; }
+
+/* ── 4. Navbar ────────────────────────────────── */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 0.75rem 0;
+  box-shadow: var(--shadow-sm);
+}
+.navbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.navbar__brand { font-family: 'Noto Serif Thai', serif; font-size: 1.4rem; font-weight: 700; color: var(--clr-accent); flex-shrink: 0; }
+.navbar__brand span { color: var(--clr-accent2); }
+.navbar__nav { display: flex; gap: 0.25rem; list-style: none; margin-right: auto; }
+.navbar__nav a { color: var(--clr-muted); font-weight: 600; padding: 0.5rem 0.75rem; border-radius: var(--r-sm); font-size: 0.9rem; }
+.navbar__nav a:hover, .navbar__nav a.active { color: var(--clr-accent); background: var(--clr-surface2); }
+.navbar__actions { display: flex; align-items: center; gap: 0.75rem; }
+
+/* ── 5. Buttons ───────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.7rem 1.5rem; border-radius: var(--r-md);
+  font-weight: 700; border: 2px solid transparent;
+  cursor: pointer; transition: var(--transition);
+  font-family: inherit; font-size: 0.95rem; text-decoration: none; white-space: nowrap;
+}
+.btn--primary { background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2)); color: #fff; border-color: transparent; }
+.btn--primary:hover { filter: brightness(1.1); color: #fff; }
+.btn--secondary { background: var(--clr-surface2); color: var(--clr-text); border-color: var(--clr-border); }
+.btn--secondary:hover { background: var(--clr-border); }
+.btn--ghost { background: transparent; color: var(--clr-accent); border-color: var(--clr-accent); }
+.btn--ghost:hover { background: var(--clr-accent); color: #fff; }
+.btn--sm { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+.btn--lg { padding: 1rem 2rem; font-size: 1.1rem; }
+.btn--full { width: 100%; }
+
+/* ── 6. Cards ─────────────────────────────────── */
+.card {
+  background: var(--clr-surface);
+  border-radius: var(--r-md);
+  border: 1px solid var(--clr-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card__body { padding: 1.5rem; }
+.card__body h3 { margin-bottom: 0.75rem; font-size: 1.1rem; }
+
+/* ── 7. Forms ─────────────────────────────────── */
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--clr-text); }
+.form-control {
+  width: 100%; padding: 0.7rem 1rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-sm);
+  font-family: inherit; font-size: 1rem;
+  background: var(--clr-bg); color: var(--clr-text);
+  transition: var(--transition);
+}
+.form-control:focus { outline: none; border-color: var(--clr-accent); box-shadow: 0 0 0 3px rgba(201,151,58,0.15); }
+select.form-control { cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 120px; }
+
+/* ── 8. Tables ────────────────────────────────── */
+.table-wrap {
+  width: 100%; overflow-x: auto;
+  background: var(--clr-surface);
+  border-radius: var(--r-md);
+  border: 1px solid var(--clr-border);
+}
+.table-wrap table { width: 100%; border-collapse: collapse; }
+.table-wrap th {
+  background: var(--clr-surface2); text-align: left;
+  padding: 0.9rem 1.25rem; font-size: 0.85rem; font-weight: 700;
+  color: var(--clr-muted); border-bottom: 1px solid var(--clr-border);
+  white-space: nowrap;
+}
+.table-wrap td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--clr-border); font-size: 0.9rem; vertical-align: middle; }
+.table-wrap tbody tr:last-child td { border-bottom: none; }
+.table-wrap tbody tr:hover { background: var(--clr-bg-alt); }
+
+/* ── 9. Alerts / Banners ──────────────────────── */
+.alert {
+  padding: 0.9rem 1.25rem; border-radius: var(--r-sm);
+  margin-bottom: 1rem; font-size: 0.95rem; font-weight: 600;
+  border-left: 4px solid transparent;
+}
+.alert--error   { background: #fdf2f2; color: #c53030; border-left-color: var(--clr-danger); }
+.alert--success { background: #f0fdf4; color: #276749; border-left-color: var(--clr-jade); }
+.alert--warning { background: #fff8e1; color: #7a5c00; border-left-color: #ffb300; }
+.alert--info    { background: #eff6ff; color: #1e40af; border-left-color: #3b82f6; }
+
+/* ── 10. Tier Badges ──────────────────────────── */
+.tier-badge {
+  display: inline-flex; padding: 0.3rem 0.85rem;
+  border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+  color: #fff; background: var(--clr-muted); letter-spacing: 0.5px;
+}
+.tier-badge--free    { background: #6b6560; }
+.tier-badge--premium { background: linear-gradient(135deg, #4a7c6a, #2d5a47); }
+.tier-badge--vip     { background: linear-gradient(135deg, #c9973a, #8b5e3c); }
+.tier-badge--master  { background: linear-gradient(135deg, #1a1a1a, #3d3d3d); border: 1px solid #888; }
+.tier-badge--admin   { background: linear-gradient(135deg, #1e40af, #1e3a8a); }
+
+/* ── 11. Stats / Dashboard ────────────────────── */
+.stats-row { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.stat-box {
+  flex: 1; min-width: 160px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-md);
+  padding: 1.5rem; text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.stat-box__num { font-size: 2.5rem; font-weight: 700; color: var(--clr-accent); line-height: 1; }
+.stat-box__label { font-size: 0.85rem; color: var(--clr-muted); margin-top: 0.5rem; font-weight: 600; }
+
+/* Dashboard 2-col Grid */
+.dashboard-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+.dash-card {
+  background: var(--clr-surface);
+  border-radius: var(--r-md);
+  border: 1px solid var(--clr-border);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.dash-card--premium {
+  background: linear-gradient(145deg, var(--clr-surface), rgba(201,151,58,0.05));
+  border-color: rgba(201,151,58,0.3);
+}
+.dash-card h2 { font-size: 1.1rem; color: var(--clr-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+.tier-display { font-size: 1.8rem; font-weight: 700; color: var(--clr-accent); display: block; margin-bottom: 1rem; }
+
+/* ── 12. Auth Page ────────────────────────────── */
+.auth-page {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(100vh - 200px); padding: 4rem 1.5rem;
+}
+.auth-card {
+  width: 100%; max-width: 480px;
+  background: var(--clr-surface); border-radius: var(--r-lg);
+  border: 1px solid var(--clr-border);
+  box-shadow: var(--shadow-md); overflow: hidden;
+}
+.auth-tabs { display: flex; background: var(--clr-surface2); border-bottom: 1px solid var(--clr-border); }
+.auth-tabs a {
+  flex: 1; text-align: center; padding: 1.1rem 1rem;
+  font-weight: 700; color: var(--clr-muted); text-decoration: none;
+  border-bottom: 3px solid transparent; transition: var(--transition);
+}
+.auth-tabs a:hover { color: var(--clr-text); }
+.auth-tabs a.active { color: var(--clr-accent); border-bottom-color: var(--clr-accent); background: var(--clr-surface); }
+.auth-card__body { padding: 2.5rem; }
+
+/* ── 13. Pricing Cards ────────────────────────── */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+.pricing-card {
+  background: var(--clr-surface); border-radius: var(--r-lg);
+  border: 1px solid var(--clr-border); padding: 2.5rem 2rem;
+  text-align: center; position: relative; transition: var(--transition);
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+}
+.pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--clr-accent); }
+.pricing-card.is-featured { border: 2.5px solid var(--clr-gold); }
+.featured-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--clr-gold); color: #fff; padding: 0.25rem 1rem;
+  border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+}
+.pc-header { margin-bottom: 1.5rem; }
+.pc-price { font-size: 2.8rem; font-weight: 700; color: var(--clr-accent); line-height: 1; margin: 0.75rem 0 0.25rem; }
+.pc-price small { font-size: 1rem; color: var(--clr-muted); font-weight: 400; }
+.pc-subtitle { font-size: 0.85rem; color: var(--clr-muted); }
+.pc-features { list-style: none; text-align: left; margin-bottom: 2rem; flex-grow: 1; }
+.pc-features li { padding: 0.6rem 0; font-size: 0.9rem; display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--clr-border); }
+.pc-features li.disabled { color: var(--clr-muted); opacity: 0.6; }
+.pc-features li:last-child { border-bottom: none; }
+.pc-icon { flex-shrink: 0; }
+.pc-action { margin-top: auto; }
+
+/* ── 14. Grids ────────────────────────────────── */
+.grid { display: grid; gap: 1.5rem; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--series { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+
+/* ── 15. Flexbox Helpers ──────────────────────── */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-wrap { flex-wrap: wrap; }
+
+/* ── 16. Spacing Helpers ──────────────────────── */
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+
+/* ── 17. Text Helpers ─────────────────────────── */
+.text-center  { text-align: center; }
+.text-right   { text-align: right; }
+.text-muted   { color: var(--clr-muted); }
+.text-accent  { color: var(--clr-accent); }
+.text-sm      { font-size: 0.85rem; }
+.text-xs      { font-size: 0.75rem; }
+.text-lg      { font-size: 1.15rem; }
+.font-bold    { font-weight: 700; }
+
+/* ── 18. Section Title ────────────────────────── */
+.section-title { text-align: center; margin-bottom: 2.5rem; }
+.section-title h2, .section-title h1 { font-family: 'Noto Serif Thai', serif; font-size: 2rem; margin-bottom: 0.5rem; }
+
+/* ── 19. Hero (Index Page) ────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #1a0e05 0%, #2d1810 50%, #0d0c0a 100%);
+  color: #f0ece6; padding: 6rem 1.5rem; text-align: center;
+}
+.hero__content { position: relative; z-index: 2; }
+.hero__title { font-family: 'Noto Serif Thai', serif; font-size: 3.5rem; color: #fff; margin-bottom: 1rem; }
+.hero__title span { color: var(--clr-gold); }
+.hero__subtitle { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* ── 20. Series Cards ─────────────────────────── */
+.series-card {
+  background: var(--clr-surface); border-radius: var(--r-md);
+  border: 1px solid var(--clr-border); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: var(--transition);
+  display: flex; flex-direction: column; height: 100%;
+}
+.series-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--clr-accent); }
+.series-card__cover { width: 100%; aspect-ratio: 2/3; object-fit: cover; background: var(--clr-bg-alt); }
+.series-card__title { font-weight: 700; font-size: 1rem; color: var(--clr-text); margin-bottom: 0.4rem; line-height: 1.3; }
+.series-card__meta { font-size: 0.8rem; color: var(--clr-muted); font-weight: 600; }
+
+/* ── 21. Episode List (Series Page) ──────────────*/
+.episode-list { list-style: none; }
+.episode-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--clr-border);
+  transition: var(--transition); gap: 1rem;
+}
+.episode-item:last-child { border-bottom: none; }
+.episode-item:hover { background: var(--clr-bg-alt); }
+.ep-num { font-size: 0.8rem; color: var(--clr-muted); font-weight: 700; flex-shrink: 0; width: 50px; }
+.ep-title { font-weight: 600; color: var(--clr-text); flex-grow: 1; }
+.ep-status { font-size: 0.75rem; flex-shrink: 0; }
+
+/* ── 22. Countdown / Expiry Chip ─────────────── */
+.countdown { color: var(--clr-jade); font-weight: 700; }
+.countdown.expiring { color: var(--clr-danger); }
+
+/* ── 23. Badges (Payment Status) ─────────────── */
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.badge--pending  { background: #fff3cd; color: #856404; }
+.badge--approved { background: #d4edda; color: #155724; }
+.badge--rejected { background: #f8d7da; color: #721c24; }
+
+/* ── 24. Admin Specific ───────────────────────── */
+.admin-section { padding: 2rem 0 4rem; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--clr-border); }
+.page-header h1 { font-size: 1.8rem; }
+
+/* ── 25. Footer ───────────────────────────────── */
+.footer {
+  padding: 3rem 0; text-align: center;
+  color: var(--clr-muted); font-size: 0.85rem;
+  border-top: 1px solid var(--clr-border); margin-top: 4rem;
+}
+.footer a { color: var(--clr-accent); }
+.footer__links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+
+/* ── 26. Dark Mode Toggle ─────────────────────── */
+[data-theme="dark"] .form-control { background: var(--clr-bg-alt); }
+
+/* ── 27. Responsive ───────────────────────────── */
+@media (max-width: 900px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .grid--3 { grid-template-columns: repeat(2, 1fr); }
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .navbar__nav  { display: none; }
+  .hero__title  { font-size: 2.3rem; }
+  .grid--2, .grid--3 { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .stats-row    { flex-direction: column; }
+  .page-header  { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}

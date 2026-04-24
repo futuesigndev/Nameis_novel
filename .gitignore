@@ -1,0 +1,46 @@
+# NameIsNovel .gitignore
+
+# Composer & PHP
+/vendor/
+composer.lock
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE/Editor
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Logs & temp
+*.log
+*.tmp
+*.cache
+*.bak
+*.swp
+
+# Uploads & user files
+uploads/
+assets/images/
+
+# Sensitive config
+config.php
+*.env
+.env.*
+
+# Database dumps
+*.sql
+*.sqlite
+*.db
+
+# Misc
+*.zip
+*.tar.gz
+
+# Ignore admin slip images
+admin/slip_view.php

@@ -1,0 +1,24 @@
+# NameIsNovel — Apache .htaccess
+# InfinityFree compatible
+
+# ── Redirect ทุก request ผ่าน index.php (optional) ──
+# Options -Indexes
+
+# ── กัน directory listing ──
+# Options -Indexes (บางโฮสต์เช่น InfinityFree อาจบล็อคคำสั่งนี้ ทำให้เกิด 500 Error)
+
+# ── กัน access ไฟล์ sensitive โดยตรง ──
+<FilesMatch "^(config|nameisnovel_schema)\.php$">
+    # Apache 2.4+ Syntax
+    Require all denied
+</FilesMatch>
+
+# ── กัน download สลิปโดยตรง (ต้องผ่าน PHP เท่านั้น) ──
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to /uploads/slips/
+    RewriteRule ^uploads/slips/(.*)$ - [F,L]
+</IfModule>
+
+
